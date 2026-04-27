@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>{{ action }} Company</title>
+{% endblock %}
+
+{% block top-nav %}
+<div class="header" style="
+    background-color: #b91c1c;
+    color: white;
+    padding: 25px 35px;
+    border-radius: 0 0 12px 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+">
+    <p style="margin:0; font-size:14px; letter-spacing:2px; color:#ffe2e2;">
+        OFFICE OF STUDENT AFFAIRS
+    </p>
+    <h1 style="margin-top:6px; margin-bottom:0; font-size:32px; font-weight:700;">
+        {{ action }} Company
+    </h1>
+</div>
+{% endblock %}
+
+{% block main %}
+<div class="panel-wrapper">
+
+    <div class="panel-left">
+        <img src="{% static 'myapp/image/osa.jpg' %}" alt="logo" class="panel-logo">
+        <h2 style="margin:6px 0 8px; font-weight:600;">HCDC Panel System</h2>
+        <p style="opacity:.95; font-size:14px; margin:0;">{{ action }} company information</p>
+    </div>
+
+    <div class="panel-right">
+        <h3>{{ action }} Company Details</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="business-name">Business Name</label>
+                <input id="business-name" name="business_name" type="text" placeholder="Enter business name" 
+                       value="{{ company.name|default_if_none:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                    <option value="">Select a department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept.id }}" {% if company.department and company.department.id == dept.id %}selected{% endif %}>
+                        {{ dept.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" placeholder="Address" 
+                       value="{{ company.address|default_if_none:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com" 
+                       value="{{ company.email|default_if_none:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Contact Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+63 9xx xxx xxxx" 
+                       value="{{ company.phone|default_if_none:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="logo">Logo</label>
+                <input id="logo" name="logo" type="file" accept="image/*">
+                {% if company.logo %}
+                <p style="margin-top:5px;">Current: <img src="{{ company.logo.url }}" alt="logo" style="height:40px;"></p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label>Effectivity of Partnership</label>
+                <div class="date-row" style="display:flex; gap:10px;">
+                    <input type="date" name="start_date" value="{{ company.start_date|date:'Y-m-d'|default_if_none:'' }}" required>
+                    <input type="date" name="end_date" value="{{ company.end_date|date:'Y-m-d'|default_if_none:'' }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="">Select a status</option>
+                    {% for s in statuses %}
+                        <option value="{{ s }}" {% if company and company.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <button type="submit" class="submit-btn">{{ action }}</button>
+        </form>
+
+    </div>
+</div>
+
+<style>
+.panel-wrapper {
+    max-width: 920px;
+    margin: 28px auto;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    background: #fff;
+}
+.panel-left {
+    background: #8b0000;
+    width: 34%;
+    color: #fff;
+    padding: 36px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.panel-left img { width: 110px; margin-bottom: 12px; }
+.panel-right { width: 66%; padding: 36px 40px; }
+.panel-right h3 { font-size: 20px; margin-bottom: 18px; font-weight: 600; border-left: 5px solid #8b0000; padding-left: 12px; }
+.form-group { margin-bottom: 18px; }
+.form-group > label { display: block; margin-bottom: 6px; font-weight: 600; color: #222; }
+.panel-right .form-group input[type="text"],
+.panel-right .form-group input[type="email"],
+.panel-right .form-group input[type="tel"],
+.panel-right .form-group input[type="date"],
+.panel-right .form-group input[type="file"],
+.panel-right .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    min-height: 40px;
+    line-height: 1.2;
+    color: #111;
+    display: block;
+}
+.panel-right .form-group input:focus,
+.panel-right .form-group select:focus { outline: none; border-color: #8b0000; box-shadow: 0 0 6px rgba(139,0,0,0.15); }
+.date-row input[type="date"] { flex: 1 1 0; min-width:0; }
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.submit-btn:hover { background: #5f0000; }
+</style>
+{% endblock %}
